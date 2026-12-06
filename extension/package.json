@@ -1,0 +1,114 @@
+{
+  "name": "robotstudio",
+  "displayName": "RobotStudio",
+  "description": "Visual ROS 2 programming, MuJoCo simulation, training and AI coding workbench",
+  "version": "0.1.0",
+  "publisher": "robotstudio",
+  "private": true,
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": ["Machine Learning", "Other"],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:robotstudio.workbench"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "robotstudio.openWorkbench",
+        "title": "RobotStudio: Open Workbench",
+        "icon": "$(circuit-board)"
+      },
+      {
+        "command": "robotstudio.startGateway",
+        "title": "RobotStudio: Start Local Gateway"
+      },
+      {
+        "command": "robotstudio.emergencyStop",
+        "title": "RobotStudio: Emergency Stop",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "robotstudio.startSimulation",
+        "title": "RobotStudio: Load MuJoCo Pendulum"
+      },
+      {
+        "command": "robotstudio.setAiApiKey",
+        "title": "RobotStudio: Set AI API Key"
+      },
+      {
+        "command": "robotstudio.openAiSettings",
+        "title": "RobotStudio: Open AI Settings"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "robotstudio",
+          "title": "RobotStudio",
+          "icon": "media/robotstudio.svg"
+        }
+      ]
+    },
+    "views": {
+      "robotstudio": [
+        {
+          "id": "robotstudio.workbench",
+          "name": "Workbench",
+          "type": "webview"
+        }
+      ]
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "robotstudio.emergencyStop",
+          "group": "navigation@100"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "RobotStudio",
+      "properties": {
+        "robotstudio.gatewayUrl": {
+          "type": "string",
+          "default": "ws://127.0.0.1:8765",
+          "description": "RobotStudio local gateway WebSocket URL."
+        },
+        "robotstudio.rosRoot": {
+          "type": "string",
+          "default": "C:\\dev\\rolling",
+          "description": "ROS 2 Rolling installation directory."
+        },
+        "robotstudio.ai.provider": {
+          "type": "string",
+          "enum": ["openai", "ollama"],
+          "default": "openai"
+        },
+        "robotstudio.ai.baseUrl": {
+          "type": "string",
+          "default": "https://api.openai.com/v1"
+        },
+        "robotstudio.ai.model": {
+          "type": "string",
+          "default": "gpt-4.1-mini"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/vscode": "^1.100.0",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.8.0"
+  }
+}

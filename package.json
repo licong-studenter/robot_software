@@ -1,0 +1,15 @@
+{
+  "name": "robotstudio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RobotStudio - visual ROS 2 programming, simulation, training and AI coding workbench",
+  "scripts": {
+    "dev": "pnpm --dir frontend dev",
+    "build": "pnpm --dir frontend build",
+    "typecheck": "pnpm --dir frontend typecheck",
+    "test": "pnpm --dir frontend test",
+    "gateway": "powershell -ExecutionPolicy Bypass -File scripts/start-gateway.ps1",
+    "extension:build": "pnpm --dir extension build",
+    "desktop:build": "powershell -ExecutionPolicy Bypass -File scripts/build-exe.ps1"
+  }
+}

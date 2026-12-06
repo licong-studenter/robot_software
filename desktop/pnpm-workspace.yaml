@@ -1,0 +1,6 @@
+allowBuilds:
+  electron-winstaller: true
+overrides:
+  yallist: 4.0.0
+minimumReleaseAgeExclude:
+  - electron@45.6.0

@@ -1,0 +1,97 @@
+{
+  "name": "robotstudio-desktop",
+  "version": "0.7.1",
+  "private": true,
+  "author": "RobotStudio",
+  "description": "RobotStudio Windows desktop application",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:all": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.robotstudio.desktop",
+    "productName": "RobotStudio",
+    "compression": "normal",
+    "asar": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend/dist",
+        "to": "frontend"
+      },
+      {
+        "from": "../gateway",
+        "to": "gateway",
+        "filter": [
+          "robotstudio_gateway/**/*.py",
+          "pyproject.toml"
+        ]
+      },
+      {
+        "from": "../runtime",
+        "to": "runtime",
+        "filter": [
+          "robotstudio_runtime/**/*.py",
+          "pyproject.toml"
+        ]
+      },
+      {
+        "from": "model-seed",
+        "to": "model-seed"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "RobotStudio-${version}-portable.${ext}"
+    },
+    "nsis": {
+      "perMachine": true,
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "RobotStudio",
+      "artifactName": "RobotStudio-Setup-${version}.${ext}",
+      "installerLanguages": [
+        "zh_CN",
+        "en_US"
+      ],
+      "language": "2052"
+    },
+    "portable": {
+      "artifactName": "RobotStudio-${version}-portable.${ext}",
+      "requestExecutionLevel": "user"
+    }
+  }
+}

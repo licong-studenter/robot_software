@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "robotstudio": {
+      "type": "stdio",
+      "command": "C:\\dev\\rolling\\.pixi\\envs\\default\\python.exe",
+      "args": [
+        "C:\\Users\\30697\\Desktop\\机器人软件\\RobotStudio\\mcp\\robotstudio_mcp.py"
+      ],
+      "env": {
+        "PYTHONPATH": "C:\\dev\\rolling\\Lib\\site-packages",
+        "PATH": "C:\\dev\\rolling\\bin;C:\\dev\\rolling\\Library\\bin;${env:PATH}"
+      }
+    }
+  }
+}

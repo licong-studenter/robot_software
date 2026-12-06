@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robotstudio.local/schemas/train-graph.schema.json",
+  "title": "RobotStudio Training Graph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "name", "algorithm", "environment", "policy", "training", "nodes", "edges"],
+  "properties": {
+    "version": { "const": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "algorithm": { "enum": ["PPO", "SAC", "BC"] },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "enum": ["pendulum", "cartpole", "mujoco-xml"] },
+        "xml": { "type": "string" },
+        "frameSkip": { "type": "integer", "minimum": 1, "maximum": 50 },
+        "maxEpisodeSteps": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hiddenSizes": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "activation": { "enum": ["tanh", "relu"] }
+      }
+    },
+    "training": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["totalTimesteps", "seed"],
+      "properties": {
+        "totalTimesteps": { "type": "integer", "minimum": 1 },
+        "seed": { "type": "integer" },
+        "learningRate": { "type": "number", "exclusiveMinimum": 0 },
+        "batchSize": { "type": "integer", "minimum": 1 },
+        "gamma": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "checkpointInterval": { "type": "integer", "minimum": 1 },
+        "dataset": { "type": "string" }
+      }
+    },
+    "nodes": { "type": "array", "items": { "type": "object" } },
+    "edges": { "type": "array", "items": { "type": "object" } }
+  }
+}
